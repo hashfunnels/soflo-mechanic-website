@@ -8,7 +8,7 @@ A responsive business website for SOFLO MECHANIC, with towing and mechanic servi
 - Hono and tRPC
 - Drizzle ORM and MySQL
 - Zod validation and Superjson serialization
-- Custom responsive CSS with locally bundled fonts and images
+- Custom responsive CSS with hosted photography and Google Fonts
 
 ## Local setup
 
@@ -60,11 +60,11 @@ Email/SMS notifications and an administration dashboard are not included. Set up
 
 ## Environment variables
 
-| Variable | Purpose |
-| --- | --- |
-| `APP_ID` | Application identifier required by the server template |
-| `APP_SECRET` | Application secret required by the server template |
-| `DATABASE_URL` | MySQL connection string |
+| Variable       | Purpose                                                |
+| -------------- | ------------------------------------------------------ |
+| `APP_ID`       | Application identifier required by the server template |
+| `APP_SECRET`   | Application secret required by the server template     |
+| `DATABASE_URL` | MySQL connection string                                |
 
 Never commit real credentials. `.env`, local environment files, dependencies, logs, and build output are ignored by Git.
 
@@ -75,8 +75,8 @@ api/                 Hono server and tRPC procedures
 api/queries/         Type-safe database queries
 contracts/           Shared server/client contracts
 db/                  Drizzle schema and migrations
-src/components/      Header, ZIP checker, and request form
 src/data/            Verified business information and supplied logo
+src/components/      Header, ZIP checker, and request form
 src/pages/           Homepage composition
 ```
 
