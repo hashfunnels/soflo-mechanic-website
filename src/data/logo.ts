@@ -1,5 +1,6 @@
 // Client-supplied SOFLO MECHANIC artwork, optimized for header and favicon use.
 export const LOGO_DATA_URI =
+  "data:image/webp;base64," +
   "UklGRmwYAABXRUJQVlA4IGAYAACwXwCdASoAAckAPnk4l0ikoyIhJtQLqJAPCWdu4W5wxF2dVrxd+28qjkPzpfrNznO4A/gH8+/0" +
   "X9r4QDphN6V/bD0b81e/svat/jfyq89/xP5t/B/2z9pfXWz79PmpZ8i+5f5f+3fub/gfcP/d/kP5s/D3/T9QL8Y/l/98/Lj3enzP" +
   "IX6L0BfWX6h/rv7Z+WPpL/6Hob9k/YA/of9x/53Gp+j+wD/Pv8b/5f8b7r/9f+2vn3/Of8t/8P838BX85/sv/M+6Lwomgf88NV7p" +
