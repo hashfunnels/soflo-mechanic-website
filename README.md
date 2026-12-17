@@ -52,6 +52,16 @@ npm start
 
 The production server listens on port `3000`. The frontend is emitted to `dist/public`, and the bundled server entry is `dist/boot.js`.
 
+## GitHub Pages
+
+This repository uses classic branch-based GitHub Pages publishing from `main`. The root `index.html` is a prerendered static homepage, and `index.source.html` is the editable Vite HTML entry used by the full-stack application.
+
+The root `assets/` directory contains the Pages-specific stylesheet, standalone browser interactions, and shared logo loader. These files are intentionally different from the bundled output in `dist/public`: do not overwrite them by copying the Vite build into the repository root. When changing the frontend, regenerate and browser-test the prerendered homepage and its Pages assets together, and keep `CNAME` and `.nojekyll` at the repository root.
+
+`npm run check` and `npm run build` validate the full-stack application; they do not regenerate the root Pages files.
+
+GitHub Pages serves only the static frontend. It does not run the Hono/tRPC server or connect to MySQL. The complete inquiry workflow requires the full-stack production hosting described above; on a static-only Pages deployment, the request form displays an error and visitors can use the click-to-call contact option until the API is hosted at the same origin or connected to a separate public API.
+
 ## Form submissions
 
 Service requests are validated in the browser and on the server, then inserted into the MySQL `service_requests` table. Each inquiry stores the supplied contact information, service category, ZIP code, vehicle details, message, status, and creation time. The UI returns a reference such as `SM-00001`.

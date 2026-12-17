@@ -1,4 +1,5 @@
 import devServer from "@hono/vite-dev-server";
+import fs from "fs";
 import path from "path";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
@@ -7,6 +8,29 @@ const __dirname = import.meta.dirname;
 
 export default defineConfig({
   plugins: [
+    {
+      name: "source-html-entry",
+      configureServer(server) {
+        server.middlewares.use((req, _res, next) => {
+          const pathname = req.url?.split("?")[0];
+          if (pathname === "/" || pathname === "/index.html") {
+            req.url = "/index.source.html";
+          }
+          next();
+        });
+      },
+    },
+    {
+      name: "rename-built-html-entry",
+      apply: "build",
+      closeBundle() {
+        const outDir = path.resolve(__dirname, "dist/public");
+        fs.renameSync(
+          path.join(outDir, "index.source.html"),
+          path.join(outDir, "index.html"),
+        );
+      },
+    },
     {
       name: "preview-host",
       config(config) {
@@ -31,5 +55,8 @@ export default defineConfig({
   build: {
     outDir: path.resolve(__dirname, "dist/public"),
     emptyOutDir: true,
+    rollupOptions: {
+      input: path.resolve(__dirname, "index.source.html"),
+    },
   },
 });
